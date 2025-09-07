@@ -1,6 +1,6 @@
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open("two-btn-cache-v1").then(c => c.addAll([
-    "index.html","manifest.json","icon-192.png","icon-512.png"
+  e.waitUntil(caches.open("two-btn-cache-intro").then(c => c.addAll([
+    "index.html", "manifest.json"
   ])));
 });
 self.addEventListener("fetch", e => {

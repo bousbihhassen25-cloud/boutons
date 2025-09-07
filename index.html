@@ -1,49 +1,94 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مشروع زرين بسيط</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0d6efd">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تطبيق زرين بسيط</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d6efd" />
   <style>
-    :root{ --bg:#f0f6ff; --blue:#0d6efd; --green:#28a745; }
-    *{box-sizing:border-box}
-    html,body{height:100%}
+    :root{ --bg:#f0f6ff; --blue:#0d6efd; --green:#28a745; --ink:#022a57; }
+    *{box-sizing:border-box} html,body{height:100%}
     body{
       margin:0; background:var(--bg);
       display:flex; align-items:center; justify-content:center; flex-direction:column; gap:18px;
-      font-family: "Amiri", serif;
+      font-family:"Amiri", serif; color:var(--ink);
     }
-    h1{ margin:0 0 10px; color:#003366; }
+    header{ opacity:0; transition:opacity .4s ease }
+    main{ opacity:0; transition:opacity .4s ease }
+    body.ready header, body.ready main{ opacity:1 }
+
     .btn{
       font-size:22px; padding:14px 28px; border:none; border-radius:14px; color:#fff; cursor:pointer;
       box-shadow:0 8px 20px rgba(0,0,0,.12); transition:transform .15s ease, box-shadow .15s ease;
       min-width:260px;
     }
     .btn:hover{ transform:scale(1.04); box-shadow:0 12px 28px rgba(0,0,0,.16); }
-    #b1{ background:var(--blue); }
-    #b2{ background:var(--green); }
-    footer{ position:fixed; bottom:0; left:0; right:0; text-align:center; padding:10px; color:#fff; background:#0d6efd; font-size:14px; }
+    #b1{ background:var(--blue) }  #b2{ background:var(--green) }
+
+    footer{
+      position:fixed; bottom:0; left:0; right:0; text-align:center; padding:10px;
+      color:#fff; background:#0d6efd; font-size:14px;
+    }
+
+    /* Splash Intro */
+    #splash{
+      position:fixed; inset:0; background:var(--blue); color:#fff; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; z-index:9999; animation:fadeOut .6s ease 1.6s forwards;
+    }
+    #brand{ display:flex; align-items:center; gap:14px; margin-bottom:14px; transform:translateY(8px); animation:slideUp .8s ease }
+    #logo{
+      width:72px; height:72px; background:#fff; border-radius:20px; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 10px 24px rgba(0,0,0,.25)
+    }
+    #logo span{ font-weight:900; color:var(--blue); font-size:22px }
+    #title{ font-size:28px; font-weight:800; letter-spacing:.5px }
+    #subtitle{ opacity:.9 }
+    .spinner{
+      margin-top:14px; width:36px; height:36px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff;
+      border-radius:50%; animation:spin 1s linear infinite
+    }
+    @keyframes fadeOut{ to{ opacity:0; visibility:hidden } }
+    @keyframes slideUp{ from{ transform:translateY(18px); opacity:.2 } to{ transform:translateY(0); opacity:1 } }
+    @keyframes spin{ to{ transform:rotate(360deg) } }
   </style>
 </head>
 <body>
-  <h1>روابط سريعة</h1>
-  <button id="b1" class="btn">خارج الصندوق</button>
-  <button id="b2" class="btn">كورس</button>
+  <!-- Splash Intro -->
+  <div id="splash" aria-hidden="true">
+    <div id="brand">
+      <div id="logo"><span>زر</span></div>
+      <div>
+        <div id="title">تطبيق زرين بسيط</div>
+        <div id="subtitle">مرحبًا بك 👋</div>
+      </div>
+    </div>
+    <div class="spinner" role="progressbar" aria-label="Loading"></div>
+  </div>
+
+  <header><h1>روابط سريعة</h1></header>
+  <main>
+    <button id="b1" class="btn">خارج الصندوق</button>
+    <button id="b2" class="btn">كورس</button>
+  </main>
+
+  <footer>© 2025 — تطبيق زرين بسيط</footer>
 
   <script>
-    // افتح الروابط في نفس النافذة داخل الـ PWA/المتصفح
     const go = url => { window.location.href = url; };
     document.getElementById("b1").onclick = () => go("https://youtu.be/OkEUoky3Res?si=E2KRql9h_N9jFU6N");
     document.getElementById("b2").onclick = () => go("https://youtube.com/playlist?list=PLxbVBWjVdAEiv1wDDAA3JYBXsIFnBG_pp&si=57R-YyZH_wNVxWrV");
 
-    // سجل الـ Service Worker للأوفلاين
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js');
     }
-  </script>
 
-  <footer>© 2025 — تطبيق زرين بسيط</footer>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.body.classList.add('ready');
+        setTimeout(() => document.getElementById('splash')?.remove(), 800);
+      }, 1600);
+    });
+  </script>
 </body>
 </html>
